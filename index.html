@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nha Khoa Smile – Đặt lịch khám</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Nha Khoa Smile</h1>
+    <p>Đặt lịch khám nha khoa trực tuyến</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Lễ tân: quản lý khung giờ khám</h2>
+      <form id="open-slot-form" class="row" novalidate>
+        <label>Bác sĩ <select name="dentistId" id="dentist-select"></select></label>
+        <label>Ngày <input type="date" name="date"></label>
+        <label>Giờ <input type="time" name="time" step="1800"></label>
+        <button type="submit">Mở khung giờ</button>
+      </form>
+      <label class="view-date">Xem ngày <input type="date" id="view-date"></label>
+      <ul id="slot-list" class="list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
