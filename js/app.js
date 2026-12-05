@@ -1,4 +1,5 @@
 import { DENTISTS, openSlot, closeSlot, listSlots } from './time-slots.js'
+import { SERVICES, formatPrice } from './pricing.js'
 
 const $ = (selector) => document.querySelector(selector)
 const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
@@ -54,6 +55,8 @@ function render() {
     : [el('li', { className: 'empty', textContent: 'Chưa có khung giờ nào trong ngày này.' })]))
 }
 
+$('#price-list').append(...SERVICES.map((s) =>
+  el('tr', {}, el('td', { textContent: s.name }), el('td', { textContent: formatPrice(s.price) }))))
 $('#dentist-select').append(...DENTISTS.map((d) => el('option', { value: d.id, textContent: d.name })))
 $('#view-date').value = today()
 $('#view-date').addEventListener('change', render)
