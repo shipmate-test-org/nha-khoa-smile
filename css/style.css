@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f3f7fa;
+  color: #1d2b36;
+}
+
+header {
+  padding: 24px 16px;
+  background: #0e7490;
+  color: #fff;
+  text-align: center;
+}
+header h1 { margin: 0 0 4px; }
+header p { margin: 0; opacity: .9; }
+
+main {
+  max-width: 880px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+.card h2 { margin-top: 0; font-size: 1.2rem; }
+.card h3 { font-size: 1rem; margin: 20px 0 8px; }
+
+form { display: grid; gap: 12px; margin-bottom: 16px; }
+form.row { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; }
+
+label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+
+input, select, textarea, button {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #c5d3dc;
+  border-radius: 8px;
+}
+
+button {
+  background: #0e7490;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { background: #155e75; }
+button.secondary { background: #e2e8f0; color: #1d2b36; }
+button.danger { background: #dc2626; }
+
+.view-date { max-width: 220px; margin-bottom: 12px; }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+.list li.empty { color: #64748b; justify-content: center; }
+
+.badge { font-size: .8rem; padding: 2px 8px; border-radius: 999px; margin-left: 8px; }
+.badge.open { background: #dcfce7; color: #166534; }
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #166534;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+}
+#toast.error { background: #b91c1c; }
