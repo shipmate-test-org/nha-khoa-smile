@@ -4,6 +4,7 @@
 
 - Lễ tân mở và đóng các khung giờ khám của từng bác sĩ.
 - Bệnh nhân xem bảng giá các dịch vụ.
+- Bệnh nhân xem khung giờ còn trống trong ngày và đặt lịch khám cho dịch vụ đã chọn.
 
 Trang web tĩnh (HTML, CSS, JavaScript), không cần build. Dữ liệu lưu trong `localStorage` của trình duyệt.
 

@@ -76,6 +76,11 @@ button.danger { background: #dc2626; }
 
 .badge { font-size: .8rem; padding: 2px 8px; border-radius: 999px; margin-left: 8px; }
 .badge.open { background: #dcfce7; color: #166534; }
+.badge.booked { background: #fef3c7; color: #92400e; }
+
+.list li.selected { border-color: #0e7490; background: #ecfeff; }
+.chosen { margin: 0; font-weight: 600; color: #0e7490; }
+.muted { display: block; color: #64748b; font-size: .85rem; }
 
 #toast {
   position: fixed;

@@ -1,9 +1,11 @@
 import { DENTISTS, openSlot, closeSlot, listSlots } from './time-slots.js'
 import { SERVICES, formatPrice } from './pricing.js'
+import { freeSlots, bookAppointment, bookingForSlot } from './booking.js'
 
 const $ = (selector) => document.querySelector(selector)
 const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
 const dentistName = (id) => DENTISTS.find((d) => d.id === id)?.name ?? id
+const formatDate = (date) => date.split('-').reverse().join('/')
 
 // Builds an element with text only, so nothing typed by a user is ever read as HTML.
 function el(tag, props = {}, ...children) {
@@ -32,11 +34,47 @@ function attempt(action, successMessage) {
   render()
 }
 
-const STATUS_LABEL = { open: 'Còn trống' }
+const emptyItem = (text) => el('li', { className: 'empty', textContent: text })
+
+// ---------- Đặt lịch khám ----------
+let chosenSlotId = null
+
+function freeSlotItem(slot) {
+  const item = el('li', { className: slot.id === chosenSlotId ? 'selected' : '' },
+    el('span', {}, `${slot.time} · ${dentistName(slot.dentistId)}`),
+    el('button', {
+      type: 'button',
+      className: 'secondary',
+      textContent: slot.id === chosenSlotId ? 'Đã chọn' : 'Chọn',
+      onclick: () => { chosenSlotId = slot.id; render() },
+    }))
+  return item
+}
+
+function renderBooking() {
+  const slots = freeSlots($('#book-date').value)
+  const chosen = slots.find((s) => s.id === chosenSlotId)
+  if (!chosen) chosenSlotId = null
+
+  $('#free-slot-list').replaceChildren(...(slots.length
+    ? slots.map(freeSlotItem)
+    : [emptyItem('Ngày này không còn khung giờ trống.')]))
+  $('#chosen-slot').textContent = chosen
+    ? `Khung giờ đã chọn: ${chosen.time} ngày ${formatDate(chosen.date)} · ${dentistName(chosen.dentistId)}`
+    : 'Chưa chọn khung giờ.'
+}
+
+// ---------- Lễ tân ----------
+const STATUS_LABEL = { open: 'Còn trống', booked: 'Đã đặt' }
 
 function slotItem(slot) {
+  const booking = slot.status === 'booked' ? bookingForSlot(slot.id) : null
   const info = el('span', {}, `${slot.time} · ${dentistName(slot.dentistId)}`,
     el('span', { className: `badge ${slot.status}`, textContent: STATUS_LABEL[slot.status] }))
+  if (booking) {
+    const service = SERVICES.find((s) => s.code === booking.serviceCode)?.name ?? ''
+    info.append(el('span', { className: 'muted', textContent: `${booking.patientName} · ${booking.phone} · ${service}` }))
+  }
   const item = el('li', {}, info)
   if (slot.status === 'open') {
     item.append(el('button', {
@@ -48,18 +86,47 @@ function slotItem(slot) {
   return item
 }
 
-function render() {
+function renderReception() {
   const slots = listSlots($('#view-date').value)
   $('#slot-list').replaceChildren(...(slots.length
     ? slots.map(slotItem)
-    : [el('li', { className: 'empty', textContent: 'Chưa có khung giờ nào trong ngày này.' })]))
+    : [emptyItem('Chưa có khung giờ nào trong ngày này.')]))
 }
 
+function render() {
+  renderBooking()
+  renderReception()
+}
+
+// ---------- Khởi tạo ----------
 $('#price-list').append(...SERVICES.map((s) =>
   el('tr', {}, el('td', { textContent: s.name }), el('td', { textContent: formatPrice(s.price) }))))
+$('#service-select').append(...SERVICES.map((s) =>
+  el('option', { value: s.code, textContent: `${s.name} (${formatPrice(s.price)})` })))
 $('#dentist-select').append(...DENTISTS.map((d) => el('option', { value: d.id, textContent: d.name })))
+
+$('#book-date').value = today()
 $('#view-date').value = today()
+$('#book-date').addEventListener('change', render)
 $('#view-date').addEventListener('change', render)
+
+$('#book-form').addEventListener('submit', (event) => {
+  event.preventDefault()
+  const form = new FormData(event.target)
+  attempt(() => {
+    const booking = bookAppointment({
+      slotId: chosenSlotId,
+      serviceCode: form.get('serviceCode'),
+      patientName: form.get('patientName'),
+      phone: form.get('phone'),
+      note: form.get('note'),
+    })
+    chosenSlotId = null
+    event.target.reset()
+    $('#view-date').value = $('#book-date').value
+    return booking
+  }, 'Đặt lịch thành công. Phòng khám sẽ chờ bạn đúng giờ.')
+})
 
 $('#open-slot-form').addEventListener('submit', (event) => {
   event.preventDefault()

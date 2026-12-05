@@ -22,6 +22,21 @@
     </section>
 
     <section class="card">
+      <h2>Đặt lịch khám</h2>
+      <label class="view-date">Ngày khám <input type="date" id="book-date"></label>
+      <ul id="free-slot-list" class="list"></ul>
+
+      <form id="book-form" novalidate>
+        <p id="chosen-slot" class="chosen">Chưa chọn khung giờ.</p>
+        <label>Dịch vụ <select name="serviceCode" id="service-select"></select></label>
+        <label>Họ tên <input name="patientName" maxlength="100" autocomplete="name"></label>
+        <label>Số điện thoại <input name="phone" inputmode="tel" maxlength="12" autocomplete="tel"></label>
+        <label>Ghi chú triệu chứng (không bắt buộc) <textarea name="note" maxlength="500" rows="2"></textarea></label>
+        <button type="submit">Đặt lịch</button>
+      </form>
+    </section>
+
+    <section class="card">
       <h2>Lễ tân: quản lý khung giờ khám</h2>
       <form id="open-slot-form" class="row" novalidate>
         <label>Bác sĩ <select name="dentistId" id="dentist-select"></select></label>
