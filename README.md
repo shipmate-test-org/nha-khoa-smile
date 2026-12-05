@@ -3,6 +3,7 @@
 Ứng dụng web cho bệnh nhân tự đặt lịch khám tại phòng khám Nha Khoa Smile.
 
 - Lễ tân mở và đóng các khung giờ khám của từng bác sĩ.
+- Bệnh nhân xem bảng giá các dịch vụ.
 
 Trang web tĩnh (HTML, CSS, JavaScript), không cần build. Dữ liệu lưu trong `localStorage` của trình duyệt.
 
